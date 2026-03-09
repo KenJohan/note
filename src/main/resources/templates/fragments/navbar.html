@@ -3,13 +3,13 @@
 
 <div th:fragment="navbar" class="navbar" th:classappend="${activePage} ? 'active-' + ${activePage} : ''">
     <div class="navbar-header">
-        <h3>Gestion Notes</h3>
+        <h1>ETU003613</h1>
     </div>
     
     <ul class="nav-menu">
         <li class="nav-item" th:classappend="${activePage == 'accueil'} ? 'active' : ''">
             <a th:href="@{/}">
-                <span class="nav-text">Accueil</span>
+                <span class="nav-text">Accueil  </span>
             </a>
         </li>
 

@@ -23,3 +23,6 @@ INSERT INTO note (correcteur_id, candidat_id, matiere_id, examen_id, note) VALUE
 
 (3, 1, 1, 1, 12),
 (3, 1, 2, 1, 9);
+
+
+-- git remote add origin https://github.com/kenjohan/note.git
