@@ -1,0 +1,10 @@
+src/main/resources/application.properties
+sql/donnee.sql
+target/
+*.log
+*.class
+.settings/
+.project
+.classpath
+.idea/
+*.iml
