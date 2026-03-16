@@ -31,7 +31,7 @@ public class NoteFinalServ {
     @Autowired
     private NoteServ noteServ;
 
-    public double getNoteFinalByMatiere(Long candidatId, Long matiereId, Long examenId) {
+     public double getNoteFinalByMatiere(Long candidatId, Long matiereId, Long examenId) {
         List<Parametre> parametres = parametreRepo.findByMatiereId(matiereId); //   ,examenId
         List<Note> notes = noteServ.getNotesByCandidatIdAndMatiereIdAndExamenId(candidatId,  matiereId, examenId);
         double sumDiff = noteServ.getSumDiffsNotes(notes);
@@ -42,11 +42,21 @@ public class NoteFinalServ {
 
             if (op.equals(">") && sumDiff > parametre.getSeuilSumDiff()) {
                 valide = true;
+            } else if (op.equals(">=") && sumDiff >= parametre.getSeuilSumDiff()) {
+                valide = true;
             } else if (op.equals("<") && sumDiff < parametre.getSeuilSumDiff()) {
                 valide = true;
-            } else if (op.equals("=") && sumDiff == parametre.getSeuilSumDiff()) {
+            } else if (op.equals("<=") && sumDiff <= parametre.getSeuilSumDiff()) {
+                valide = true;
+            } else if (op.equals("==") && sumDiff == parametre.getSeuilSumDiff()) {
                 valide = true;
             }
+            else {
+                valide = false;
+            }
+            // else if (op.equals("=") && sumDiff == parametre.getSeuilSumDiff()) {
+            //     valide = true;
+            // }
 
             if (valide) {
                 return getNoteByResolution(parametre.getResolution(), notes);
